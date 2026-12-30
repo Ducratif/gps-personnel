@@ -1,12 +1,29 @@
-# GPS Personnel pour GTA VI
+<h1 align="center">🧭 GPS Personnel</h1>
 
-**Guidage vocal, notifications personnalisables et conduite automatique en mode Histoire.**
+<p align="center"><strong>GPS vocal et pilote automatique pour GTA VI</strong></p>
 
-Place un point sur la carte, prends le volant et ouvre le menu avec **F1**. Le GPS t’annonce les manœuvres, peut afficher les consignes à l’écran et te permet de confier la conduite à l’IA du jeu. Le guidage vocal et le pilote se règlent séparément.
+<p align="center">
+  <kbd>GTA VI 1.0.2.1</kbd> · <kbd>Mode Histoire</kbd> · <kbd>Windows</kbd> · <kbd>Vodka + VISE</kbd>
+</p>
 
-Développé en 2027 par **Ducratif** · Discord `ducratifoff` · [YouTube @DucraDev](https://www.youtube.com/@DucraDev)
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#menu-f1">Menu F1</a> ·
+  <a href="#conduite-automatique">Pilote automatique</a> ·
+  <a href="#dépannage">Dépannage</a>
+</p>
 
-[Installation](#installation) · [Menu F1](#menu-f1) · [Conduite automatique](#conduite-automatique) · [Phrases personnalisées](#phrases-personnalisées) · [Dépannage](#dépannage) · [Sources](#sources-et-compilation)
+<p align="center">
+  <a href="https://discord.gg/sWcw9Gtd36"><strong>Rejoindre le Discord DucraDev</strong></a>
+</p>
+
+---
+
+Place un point sur la carte, prends le volant et ouvre le menu avec **F1**. Le GPS annonce les manœuvres à voix haute, affiche les consignes à l’écran et peut confier le trajet à l’IA du jeu. Tu peux utiliser le guidage et le pilote séparément.
+
+| 🎙️ GPS vocal | 🧭 Notifications | 🚘 Pilote automatique |
+| --- | --- | --- |
+| Voix Windows, cinq styles et [phrases modifiables](#phrases-personnalisées). | Consignes à l’écran et position réglable dans le menu. | Suivi du trajet GPS, consigne de vitesse et reprise manuelle. |
 
 ## Compatibilité
 
@@ -22,7 +39,10 @@ La configuration utilisée pour le développement et les essais est **Vodka 0.9.
 
 ## Installation
 
-Le [guide HTML illustré](Guide-installation.html) inclus dans l’archive s’ouvre dans ton navigateur, même hors connexion. Le dossier d’installation est toujours **celui qui contient `vodka.exe`**. Les exemples ci-dessous utilisent `D:\vodka`.
+> [!IMPORTANT]
+> Installe le GPS dans **le dossier qui contient `vodka.exe`**. Les exemples utilisent `D:\vodka`.
+
+Le guide inclus dans l’archive s’ouvre dans ton navigateur, même hors connexion. [Ouvrir le guide d’installation illustré](Guide-installation.html)
 
 ### 1. Installer VISE
 
@@ -55,7 +75,10 @@ Le ZIP contient aussi le guide HTML et les sources. Ces fichiers servent à l’
 3. Monte dans un véhicule et place un **point GPS personnel** sur la carte.
 4. Attends que le jeu trace l’itinéraire routier, puis appuie sur **F1** au clavier.
 
-Le compagnon peut rester ouvert entre deux parties. En cas de conflit sur **F1**, il essaie **F8**, puis **F12**. Le raccourci retenu apparaît près de la croix dans le menu et dans l’infobulle de l’icône Windows. Le clic droit sur l’icône donne aussi accès à **Ouvrir le GPS personnel**.
+Le compagnon peut rester ouvert entre deux parties.
+
+> [!TIP]
+> Si **F1** est déjà réservé, le compagnon essaie **F8**, puis **F12**. Retrouve la touche active dans le menu ou dans l’infobulle de l’icône Windows. Le clic droit sur cette icône donne aussi accès à **Ouvrir le GPS personnel**.
 
 ## Menu F1
 
@@ -92,7 +115,10 @@ Utilise **Tester la voix** pour écouter le résultat. Tu peux ajouter une voix 
 | **Adapter la vitesse au trafic** | Demande à l’IA de ralentir derrière les véhicules qui gênent la progression. |
 | **Respecter le code de la route** | Utilise le style prudent de l’IA et tient compte de la limitation de l’axe quand le jeu la fournit. L’IA gère le passage aux feux et aux intersections. |
 
-Le pilote se désactive à l’arrivée, si le repère est supprimé ou déplacé, ou si tu quittes le volant. Si l’IA reste bloquée, le mod peut demander un nouvel itinéraire vers le même repère. Si la progression reste impossible, il rend la main. Le pilote reste disponible lorsque le GPS vocal est désactivé.
+Le pilote se désactive à l’arrivée, si le repère est supprimé ou déplacé, ou si tu quittes le volant. S’il reste bloqué, il peut demander à l’IA de rejoindre le même repère par un autre trajet. Si la progression reste impossible, il rend la main.
+
+> [!NOTE]
+> Le pilote reste disponible lorsque le GPS vocal est désactivé. Le bandeau indique la **consigne de vitesse**, qui peut être réduite par la circulation et les réglages du pilote.
 
 ## Phrases personnalisées
 
@@ -116,7 +142,7 @@ Dans **F1 → GPS vocal**, clique sur **Modifier les phrases**, ou ouvre `D:\vod
 | `{route}` | Route actuelle, lorsque le jeu fournit son nom |
 | `{routeSuivante}` | Route après la manœuvre, lorsque son nom est disponible |
 
-Exemple de fichier JSON valide avec trois phrases personnalisées. Les clés absentes utilisent le texte par défaut.
+**Exemple prêt à copier.** Les clés absentes utilisent le texte par défaut.
 
 ```json
 {
@@ -154,7 +180,7 @@ Quitte le compagnon, puis ferme GTA VI. Retire `GPS Personnel.exe` et `scripts\G
 | Les phrases personnalisées semblent ignorées | Vérifie le chemin, l’extension `.json` et la syntaxe du fichier. Corrige les guillemets et les virgules, puis enregistre en UTF-8. |
 | Le GPS affiche rarement un nom de rue ou confond une sortie et un virage | Le guidage utilise les données du tracé et du type de route disponibles dans cette version du jeu. Certains noms et certaines manœuvres peuvent être approximatifs. |
 
-Pour signaler un problème, indique le build du jeu, la version de VISE, le réglage utilisé et les étapes pour reproduire le souci. Ajoute, si nécessaire, les dernières lignes pertinentes de `vise.log` et `gps-personnel.log` en masquant les informations privées.
+Pour obtenir de l’aide, indique le build du jeu, la version de VISE, le réglage utilisé et les étapes pour reproduire le souci. Si tu ajoutes un extrait de `vise.log` ou de `gps-personnel.log`, masque tes informations privées. [Demander de l’aide sur Discord](https://discord.gg/sWcw9Gtd36)
 
 ## Sources et compilation
 
@@ -171,6 +197,9 @@ Les deux composants communiquent localement. VISE publie l’état du trajet et 
 ### Recompiler le compagnon sous Windows
 
 Depuis la racine du dépôt, lance ce bloc PowerShell avec le compilateur .NET Framework v4 et le SDK Windows 10 **10.0.26100.0** installés. Si tu utilises un autre SDK compatible, adapte le chemin du fichier `Windows.winmd`.
+
+<details>
+<summary>Afficher les commandes PowerShell</summary>
 
 ```powershell
 $compiler = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
@@ -197,14 +226,17 @@ $test = Start-Process -FilePath '.\GPS Personnel.exe' -ArgumentList '--self-test
 if ($test.ExitCode -ne 0) { throw "Test intégré échoué : $($test.ExitCode)" }
 ```
 
+</details>
+
 L’autotest couvre notamment le déclenchement des annonces, les consignes de sortie et le format des commandes du pilote. Pour un essai d’intégration, vérifie en jeu que F1 ouvre le menu, que le GPS reçoit un trajet, que le pilote s’active au volant et qu’il s’arrête à destination.
 
 ## Crédits et références
 
-**© by Ducratif** · Discord `ducratifoff` · [YouTube @DucraDev](https://www.youtube.com/@DucraDev)
+**GPS Personnel** est un projet communautaire développé en 2027 par **Ducratif** pour le mode Histoire. [YouTube @DucraDev](https://www.youtube.com/@DucraDev)
+
+Discord **`ducratifoff`** · [Serveur DucraDev](https://discord.gg/sWcw9Gtd36)
 
 - [VISE · documentation et versions](https://github.com/letilav0/VISE)
 - [x3GPS · notes techniques sur les itinéraires](https://github.com/Alexr03/x3GPS/blob/main/docs/gps-notes.md)
 - [Kerosene · documentation technique de la conduite automatique](https://kerosene.gg/research/vehicles/auto-drive/)
 
-GPS Personnel est un projet communautaire indépendant pour le mode Histoire.
