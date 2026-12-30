@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Installe VISE et le GPS personnel de Ducratif pour GTA VI sur Vodka, puis personnalise tes annonces vocales.">
+  <title>GPS personnel — Guide d’installation</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #171122;
+      --panel: #241a32;
+      --panel-deep: #1b1427;
+      --border: #514061;
+      --text: #fff5f9;
+      --muted: #d3bfdc;
+      --pink: #ff83b7;
+      --peach: #ffc098;
+      --mint: #a4ede1;
+      --sunset: linear-gradient(110deg, var(--pink), var(--peach));
+      font: 16px/1.65 "Segoe UI", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: radial-gradient(ellipse at 70% 0, #3d203e 0, transparent 38rem), var(--ink);
+    }
+    a { color: var(--peach); text-underline-offset: .2em; }
+    a:hover { color: #ffdfcc; }
+    :focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }
+    .wrap { width: min(100% - 3rem, 70rem); margin-inline: auto; }
+    .skip { position: absolute; top: .75rem; left: .75rem; padding: .5rem .85rem; background: var(--ink); transform: translateY(-180%); z-index: 1; }
+    .skip:focus { transform: none; }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem 1.5rem;
+      justify-content: space-between;
+      align-items: center;
+      padding-block: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: .7rem; font-weight: 750; }
+    .mark, .turn {
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      background: var(--sunset);
+      border-radius: .75rem;
+      font: 750 1.55rem/1 "Segoe UI Symbol", "Segoe UI", sans-serif;
+    }
+    .mark { width: 2rem; height: 2rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; }
+    nav a { color: var(--muted); font-size: .9rem; font-weight: 600; text-decoration: none; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+      min-height: 27rem;
+      padding-block: clamp(2.75rem, 7vw, 5rem);
+    }
+    .platform {
+      margin: 0 0 .55rem;
+      color: var(--pink);
+      font-size: .82rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-block: 0; }
+    h1, h2 {
+      font-family: "Bahnschrift SemiCondensed", "Segoe UI", system-ui, sans-serif;
+      font-weight: 760;
+      letter-spacing: -.025em;
+    }
+    h1 { font-size: clamp(2.75rem, 7vw, 5.25rem); line-height: .96; }
+    .hero p:not(.platform) { margin-top: 1.1rem; color: var(--muted); max-width: 39ch; }
+    .action {
+      display: inline-flex;
+      min-height: 2.85rem;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1.35rem;
+      padding: .55rem 1rem;
+      border-radius: .75rem;
+      color: var(--ink);
+      background: var(--sunset);
+      font-weight: 780;
+      text-decoration: none;
+    }
+    .action:hover { color: var(--ink); background: #ffd1b6; }
+    .preview {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin: 0;
+      padding: 1.15rem;
+      border: 1px solid #73547d;
+      border-radius: 1.35rem;
+      background: linear-gradient(140deg, #442d58, #23182f 78%);
+      box-shadow: .6rem .65rem 0 #21152b, 1.2rem 1.3rem 3rem #120b1a99;
+    }
+    .turn { width: 3.8rem; height: 3.8rem; flex: 0 0 3.8rem; font-size: 2.15rem; border-radius: 1rem; }
+    .preview strong { display: block; font-size: 1.06rem; line-height: 1.3; }
+    .preview small { display: block; margin-top: .35rem; color: var(--muted); }
+    .section { margin-bottom: 2rem; scroll-margin-top: 1rem; }
+    .box {
+      padding: clamp(1.15rem, 3.4vw, 2rem);
+      border: 1px solid var(--border);
+      border-radius: 1.35rem;
+      background: var(--panel);
+    }
+    .box h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); line-height: 1.1; margin-bottom: .65rem; }
+    .box h3 { font-size: 1.05rem; line-height: 1.3; }
+    .box p { color: var(--muted); }
+    .box p + p { margin-top: .7rem; }
+    .install-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+    .steps { padding: 0; margin: 1.3rem 0 0; list-style: none; counter-reset: step; }
+    .steps li {
+      position: relative;
+      min-height: 2rem;
+      padding-left: 2.85rem;
+      margin-bottom: 1rem;
+      counter-increment: step;
+    }
+    .steps li:last-child { margin-bottom: 0; }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      inset: .08rem auto auto 0;
+      display: grid;
+      width: 1.95rem;
+      height: 1.95rem;
+      place-items: center;
+      border-radius: .6rem;
+      color: var(--ink);
+      background: var(--sunset);
+      font-weight: 800;
+    }
+    .steps p { margin-top: .16rem; }
+    .doc-link { margin-top: 1.25rem; }
+    code, kbd, pre { font-family: Consolas, "Cascadia Mono", ui-monospace, monospace; }
+    code { color: var(--peach); overflow-wrap: anywhere; }
+    kbd {
+      display: inline-flex;
+      padding: .03em .43em;
+      border: 1px solid var(--border);
+      border-radius: .32rem;
+      color: var(--text);
+      background: var(--panel-deep);
+      font-size: .91em;
+      font-weight: 700;
+    }
+    .code-card {
+      margin-top: 1rem;
+      min-width: 0;
+      padding: .78rem .93rem;
+      border: 1px solid var(--border);
+      border-radius: .85rem;
+      background: var(--panel-deep);
+    }
+    .code-head { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; justify-content: space-between; }
+    .code-head span { font-size: .88rem; font-weight: 650; color: var(--muted); }
+    pre { margin: .55rem 0 0; color: var(--text); font-size: .85rem; line-height: 1.58; white-space: pre-wrap; overflow-wrap: anywhere; }
+    pre code { color: inherit; }
+    button {
+      padding: .28rem .65rem;
+      border: 1px solid #805a82;
+      border-radius: .5rem;
+      background: #40294c;
+      color: var(--text);
+      font: inherit;
+      font-size: .84rem;
+      font-weight: 680;
+      cursor: pointer;
+    }
+    button:hover { background: #59335f; }
+    [hidden] { display: none !important; }
+    .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .features div { padding: .95rem; border-radius: .85rem; background: var(--panel-deep); }
+    .features p { margin-top: .3rem; }
+    .variables { margin: 1rem 0 0; padding-left: 1.25rem; color: var(--muted); }
+    .variables li { padding-block: .13rem; }
+    .copy-status { margin-top: .45rem; color: var(--mint); font-size: .85rem; }
+    .copy-status:empty { margin: 0; }
+    details { border-top: 1px solid var(--border); }
+    details:first-of-type { margin-top: 1rem; }
+    summary { padding-block: .8rem; font-weight: 700; cursor: pointer; }
+    summary::marker { color: var(--pink); }
+    details p { padding-bottom: .9rem; }
+    footer { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.4rem 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; min-height: 0; }
+      .preview { max-width: 30rem; }
+      .install-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 1.5rem); }
+      nav { gap: .4rem .8rem; }
+      .features { grid-template-columns: 1fr; }
+      .preview { box-shadow: .35rem .4rem 0 #21152b; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      :root { color-scheme: light; --ink: #fff; --panel: #fff; --panel-deep: #f5f2f6; --text: #171122; --muted: #433849; --border: #b6aabb; --pink: #8e2b61; --peach: #763749; --sunset: #f2dde6; }
+      body { background: white; }
+      .wrap { width: 100%; }
+      .hero, .install-grid, .features { display: block; min-height: 0; }
+      .hero { padding-block: 1.5rem; }
+      .box + .box { margin-top: 1rem; }
+      .preview, .action, button, nav, footer a { display: none !important; }
+    }
+  </style>
+</head>
+<body id="haut">
+  <a class="skip" href="#contenu">Aller au guide</a>
+  <header class="top wrap">
+    <div class="brand"><span class="mark" aria-hidden="true">↱</span> GPS personnel</div>
+    <nav aria-label="Sommaire">
+      <a href="#vise">Installer VISE</a>
+      <a href="#gps">Installer le GPS</a>
+      <a href="#phrases">Modifier les phrases</a>
+      <a href="#aide">Dépannage</a>
+    </nav>
+  </header>
+
+  <main id="contenu" class="wrap">
+    <div class="hero">
+      <div>
+        <p class="platform">GTA VI 1.0.2.1 · Vodka · Windows</p>
+        <h1>Ton GPS dans<br>Vice City</h1>
+        <p>Installe le guidage vocal et place la notification où tu veux sur l’écran en mode Histoire.</p>
+        <a class="action" href="#vise">Commencer l’installation&nbsp;↓</a>
+      </div>
+      <figure class="preview">
+        <div class="turn" aria-hidden="true">↱</div>
+        <figcaption>
+          <strong>Dans 200 mètres, tourne à droite.</strong>
+          <small>Aperçu de la notification</small>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="install-grid section">
+      <section id="vise" class="box" aria-labelledby="titre-vise">
+        <h2 id="titre-vise">Installer VISE</h2>
+        <p>VISE est le chargeur qui permet à Vodka de lancer le script du GPS. Si VISE est déjà installé et actif, passe à l’installation du GPS.</p>
+        <ol class="steps">
+          <li>
+            <h3>Ferme GTA VI</h3>
+            <p>Repère le dossier qui contient <code>vodka.exe</code>. Par exemple, <code>D:\vodka</code>.</p>
+          </li>
+          <li>
+            <h3>Télécharge le pack Windows</h3>
+            <p>Dans les fichiers de la version, prends <code>VISE-Runner-Bundle-…-windows-x64.zip</code>. <a href="https://github.com/letilav0/VISE/releases/latest">Télécharger VISE sur GitHub</a></p>
+          </li>
+          <li>
+            <h3>Extrais le ZIP et lance l’installateur</h3>
+            <p>Fais clic droit sur le ZIP, puis <strong>Extraire tout</strong>. Dans le dossier extrait, ouvre <code>Install-VISE.cmd</code> et indique le dossier qui contient <code>vodka.exe</code>. Le menu optionnel de VISE n’est pas nécessaire au GPS.</p>
+          </li>
+        </ol>
+        <p class="doc-link"><a href="https://github.com/letilav0/VISE/blob/main/docs/getting-started.md">Lire la documentation officielle de VISE</a></p>
+      </section>
+
+      <section id="gps" class="box" aria-labelledby="titre-gps">
+        <h2 id="titre-gps">Installer le GPS</h2>
+        <p>Utilise le ZIP qui contient cette page.</p>
+        <ol class="steps">
+          <li>
+            <h3>Extrais les fichiers dans Vodka</h3>
+            <p>Ouvre le dossier où se trouve <code>vodka.exe</code>. Copie les fichiers du ZIP à cet endroit. Si Windows demande de fusionner le dossier <code>scripts</code>, accepte.</p>
+            <div class="code-card">
+              <div class="code-head"><span>Les fichiers au bon endroit</span></div>
+              <pre><code>Vodka/
+├── vodka.exe
+├── GPS Personnel.exe
+├── phrases-gps.json
+└── scripts/
+    └── GpsPersonnel.luau</code></pre>
+            </div>
+          </li>
+          <li>
+            <h3>Lance GPS Personnel.exe</h3>
+            <p>Le compagnon Windows reste dans la zone de notification près de l’horloge. Démarre ensuite GTA VI depuis Vodka comme d’habitude.</p>
+          </li>
+          <li>
+            <h3>Choisis ta destination</h3>
+            <p>En mode Histoire, définis une destination sur la carte et monte dans un véhicule. Appuie sur <kbd>F1</kbd> au clavier pour ouvrir le menu du GPS.</p>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="section box" aria-labelledby="titre-menu">
+      <h2 id="titre-menu">Régler le GPS en jeu</h2>
+      <div class="features">
+        <div><h3>Voix</h3><p>Choisis une voix installée dans <strong>Voix Windows</strong>, puis un <strong>Style de voix</strong> pour ajuster le débit et la hauteur. Clique sur <strong>Tester la voix</strong> pour écouter le résultat. Ton choix est mémorisé.</p></div>
+        <div><h3>Notification</h3><p>Active l’affichage et utilise les deux curseurs pour placer la carte. L’aperçu suit la position.</p></div>
+        <div><h3>Guidage d’origine</h3><p>Le bouton rappelle où masquer les consignes natives dans GTA VI. Laisse <strong>Itinéraire GPS</strong> activé pour garder le tracé.</p></div>
+      </div>
+      <p>Le GPS anticipe les annonces quand tu roules plus vite. La durée affichée estime le temps jusqu’à la prochaine manœuvre connue ou jusqu’à l’arrivée sur la dernière portion. Quand le tracé et le type de route permettent d’identifier une bretelle, le GPS annonce la sortie.</p>
+    </section>
+
+    <section id="pilote" class="section box" aria-labelledby="titre-pilote">
+      <h2 id="titre-pilote">Activer la conduite automatique</h2>
+      <p>Au volant d’une voiture ou d’une moto, place un point GPS et attends le tracé. Ouvre <kbd>F1</kbd>, puis l’onglet <strong>Conduite automatique</strong> et clique sur <strong>Activer le pilote</strong>.</p>
+      <div class="features">
+        <div><h3>Vitesse</h3><p>Règle la consigne maximale entre 20 et 160 km/h. Le bandeau en haut au centre affiche la consigne appliquée et la signature défilante.</p></div>
+        <div><h3>Trafic et code de la route</h3><p>Le réglage de trafic demande à l’IA de ralentir derrière les véhicules. Le code de la route applique la limitation disponible et adopte la conduite prudente du jeu. Le comportement aux feux dépend de l’IA.</p></div>
+        <div><h3>Reprendre la main</h3><p>Freine, accélère, braque ou clique sur <strong>Désactiver le pilote</strong>. L’arrivée, la suppression ou le déplacement du point GPS arrêtent aussi le pilote.</p></div>
+      </div>
+    </section>
+
+    <section id="phrases" class="section box" aria-labelledby="titre-phrases">
+      <h2 id="titre-phrases">Fais parler ton GPS comme tu veux</h2>
+      <p>Dans le menu <kbd>F1</kbd>, clique sur <strong>Modifier les phrases</strong>. Dans le Bloc-notes, change le texte entre guillemets à droite et enregistre. Le GPS relit le fichier automatiquement.</p>
+      <div class="code-card">
+        <div class="code-head">
+          <span>Exemple de texte pour l’annonce « droite »</span>
+          <button type="button" id="copier" hidden>Copier la phrase</button>
+        </div>
+        <pre><code id="exemple">Dans {distance} mètres, prends à droite chef.</code></pre>
+        <div class="copy-status" id="retour-copie" role="status"></div>
+      </div>
+      <ul class="variables">
+        <li><code>{distance}</code> affiche la distance en mètres.</li>
+        <li><code>{temps}</code> affiche une durée estimée.</li>
+        <li><code>{route}</code> et <code>{routeSuivante}</code> insèrent le nom de la route si le jeu le fournit.</li>
+      </ul>
+      <p>Les sorties et le retour au tracé ont leurs propres phrases. Si ton fichier vient d’une version précédente, copie les nouvelles clés du <code>phrases-gps.json</code> inclus dans le ZIP pour les personnaliser.</p>
+    </section>
+
+    <section id="aide" class="section box" aria-labelledby="titre-aide">
+      <h2 id="titre-aide">Si quelque chose coince</h2>
+      <details>
+        <summary>F1 ne fait rien</summary>
+        <p>Vérifie que <code>GPS Personnel.exe</code> tourne et que GTA VI est au premier plan. Si Windows réserve déjà <kbd>F1</kbd>, regarde le raccourci de secours indiqué par l’icône du GPS près de l’horloge. Essaie <kbd>F8</kbd>, puis <kbd>F12</kbd>.</p>
+      </details>
+      <details>
+        <summary>Le menu s’ouvre, mais le GPS ne guide pas</summary>
+        <p>Vérifie que <code>GpsPersonnel.luau</code> est bien dans <code>scripts</code> et que VISE et son module <code>vise-luau.asi</code> sont actifs. Monte dans un véhicule, choisis une <strong>destination</strong> et laisse le jeu tracer la route. Le journal <code>vise.log</code>, à côté de <code>vodka.exe</code>, doit afficher <code>GPS Personnel | script chargé</code>.</p>
+      </details>
+      <details>
+        <summary>La voix ou la notification ne fonctionne pas</summary>
+        <p>Vérifie les deux interrupteurs dans le menu. Pour la voix, essaie <strong>Tester la voix</strong>. Si la voix voulue n’est pas dans la liste, installe-la dans les paramètres de synthèse vocale de Windows, puis relance seulement le compagnon GPS. Si la notification passe derrière le jeu, utilise le mode fenêtré sans bordure. <a href="https://support.microsoft.com/fr-fr/accessibility/windows/narrator/appendix-a-supported-languages-and-voices">Voix disponibles dans Windows</a></p>
+      </details>
+      <details>
+        <summary>Je vois encore les indications au-dessus de la mini-carte</summary>
+        <p>Dans GTA VI, ouvre <strong>Paramètres → Interface → Navigation</strong>, puis règle <strong>Indicateurs de virage GPS</strong> sur <strong>Désactivé</strong>. Garde <strong>Itinéraire GPS</strong> activé.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© by Ducratif · Développé en 2027 · Discord ducratifoff · YouTube @DucraDev</span>
+    <a href="#haut">Retour en haut ↑</a>
+  </footer>
+  <script>
+    (() => {
+      const button = document.getElementById("copier");
+      const example = document.getElementById("exemple");
+      const feedback = document.getElementById("retour-copie");
+      button.hidden = false;
+      button.addEventListener("click", async () => {
+        try {
+          if (!navigator.clipboard) throw new Error();
+          await navigator.clipboard.writeText(example.textContent.trim());
+          feedback.textContent = "Phrase copiée.";
+        } catch {
+          const selection = window.getSelection();
+          if (!selection) {
+            feedback.textContent = "Sélectionne la phrase pour la copier.";
+            return;
+          }
+          const range = document.createRange();
+          range.selectNodeContents(example);
+          selection.removeAllRanges();
+          selection.addRange(range);
+          feedback.textContent = "Phrase sélectionnée. Appuie sur Ctrl+C pour la copier.";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

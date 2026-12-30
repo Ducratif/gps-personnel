@@ -1,0 +1,19 @@
+{
+  "gauche": "Dans {distance} mètres, tourne à gauche.",
+  "droite": "Dans {distance} mètres, tourne à droite.",
+  "demiTour": "Dans {distance} mètres, fais demi-tour.",
+  "sortieGauche": "Dans {distance} mètres, prends la sortie à gauche.",
+  "sortieDroite": "Dans {distance} mètres, prends la sortie à droite.",
+  "gaucheMaintenant": "Tourne à gauche.",
+  "droiteMaintenant": "Tourne à droite.",
+  "demiTourMaintenant": "Fais demi-tour.",
+  "sortieGaucheMaintenant": "Prends la sortie à gauche.",
+  "sortieDroiteMaintenant": "Prends la sortie à droite.",
+  "continuer": "Suis {route} pendant environ {temps}.",
+  "continuerSansDuree": "Continue sur {route}.",
+  "rejoindre": "Rejoins le tracé GPS.",
+  "recalcul": "Itinéraire recalculé.",
+  "arrivee": "Tu es arrivé à destination.",
+  "routeInconnue": "la route actuelle",
+  "test": "Dans 200 mètres, tourne à droite."
+}
